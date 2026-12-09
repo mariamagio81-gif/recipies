@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5b">
+<title>Συνταγές για όλη την οικογένεια</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#f2f6f1;--card:#fff;--ink:#1d2a23;--mute:#5d6e64;--accent:#1f6f5b;--sun:#f0b44c;--line:#d9e3da}
+@media(prefers-color-scheme:dark){:root{--bg:#121a16;--card:#1b2620;--ink:#e8f0ea;--mute:#9db0a4;--accent:#5cc4a4;--line:#2c3b33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;line-height:1.15;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 12px}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:1rem}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.today{background:var(--accent);color:#fff;border-radius:20px;padding:18px;margin:8px 0 16px}
+.today h2{margin:4px 0 8px;font-size:1.25rem}
+.today button{background:#fff;color:#1f6f5b;border:0;border-radius:12px;padding:10px 14px;font-weight:600;font-size:1rem}
+input[type=search],select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.95rem}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;padding:14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+.t{flex:1}.t b{display:block;font-size:1.05rem}
+.meta{color:var(--mute);font-size:.88rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{background:color-mix(in srgb,var(--sun) 30%,transparent);border-radius:8px;padding:2px 8px;font-size:.8rem}
+.tag.leg{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.fav{background:none;border:0;font-size:1.5rem;color:var(--sun);padding:0 4px}
+.body{padding:0 14px 14px}
+.body h3{font-size:.95rem;margin:12px 0 4px}
+.body ul,.body ol{margin:0;padding-left:20px}
+.tip{font-size:.92rem}.tip summary{font-weight:600}.tip ul{margin:0;padding:0 14px 14px 34px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.day h2{margin:0 0 6px;font-size:1.1rem}
+.slot{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.slot span{width:84px;flex:none;color:var(--mute);font-size:.85rem}
+.slot button.n{flex:1;text-align:left;background:none;border:0;color:var(--ink);font-size:.98rem;padding:6px 0}
+.slot button.sw{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:1rem}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0}
+.row label{flex:none}.row select{width:auto}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:.95rem}
+.aisle{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.aisle h2{font-size:1rem;margin:0 0 4px}
+.aisle label{display:flex;gap:10px;padding:6px 0;align-items:center}
+.aisle input{width:20px;height:20px;accent-color:var(--accent)}
+.aisle input:checked+span{text-decoration:line-through;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:24px}
+footer{color:var(--mute);font-size:.85rem;margin:20px 0}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tabs button{padding:10px 2px;font-size:.9rem}
+input[type=text],input[type=number],textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.x{padding:6px 12px;margin-left:auto}
+.form label{display:block;margin:10px 0;font-size:.92rem;color:var(--mute)}
+.form label input,.form label select,.form label textarea{margin-top:4px;color:var(--ink)}
+.form label.ck{display:flex;gap:8px;align-items:center}.form label.ck input{width:20px;height:20px;margin:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ing{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.ing input[data-ef="0"]{grid-column:1/3}
+.ing .btn.x{margin:0;justify-self:end}
+.ing select{width:100%}
+.slot select.sw{flex:0 1 46%;width:auto;max-width:46%;padding:6px;font-size:.85rem}
+.aisle input[type=text]{width:auto;flex:1}
+.aisle input[type=checkbox]{width:20px;height:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Συνταγές για όλη την οικογένεια</h1>
+  <p class="sub">Χωρίς λακτόζη, ζάχαρη και άσπρο αλεύρι. Ήπιες για το έντερο, με πρωτεΐνη και βιταμίνες.</p>
+  <nav class="tabs"><button data-v="r">Συνταγές</button><button data-v="w">Εβδομάδα</button><button data-v="s">Ψώνια</button><button data-v="t">Ρυθμίσεις</button></nav>
+  <div id="app"></div>
+  <footer>Η πρωτεΐνη είναι κατά προσέγγιση ανά μερίδα. Διάβαζε τις ετικέτες στα συσκευασμένα (φυτικά ροφήματα, κονσέρβες) για κρυμμένη λακτόζη ή ζάχαρη.</footer>
+</main>
+<script>
+// i: [όνομα, ποσότητα, μονάδα, διάδρομος]  λ=λαχανικά/φρούτα κ=κρέας/ψάρι/αυγά ό=όσπρια/σιτηρά/ξηροί ν=ντουλάπι
+const P=n=>[n,0,"","ν"];
+const R=[
+{n:"Ομελέτα με σπανάκι και ντομάτα",c:"Πρωινό",m:10,s:2,p:"~18 g",v:["Βιταμίνη Α","Βιταμίνη D"],i:[["αυγά",4,"τεμ","κ"],["φρέσκο σπανάκι",100,"g","λ"],["ντομάτα",1,"τεμ","λ"],P("ελαιόλαδο"),P("αλάτι")],st:["Μάραινε το σπανάκι και την ντομάτα 2 λεπτά σε λάδι.","Ρίξε τα χτυπημένα αυγά και μαγείρεψε σε χαμηλή φωτιά 3–4 λεπτά."]},
+{n:"Χυλός βρώμης με μπανάνα και καρύδια",c:"Πρωινό",m:10,s:2,p:"~9 g",v:["Βιταμίνη Β1","Κάλιο"],i:[["νιφάδες βρώμης",80,"g","ό"],["φυτικό ρόφημα βρώμης χωρίς ζάχαρη",500,"ml","ό"],["μπανάνα",1,"τεμ","λ"],["καρύδια",30,"g","ό"],P("κανέλα")],st:["Βράσε τη βρώμη με το ρόφημα 5 λεπτά, ανακατεύοντας.","Πρόσθεσε μπανάνα σε ροδέλες, κανέλα και καρύδια."]},
+{n:"Τηγανίτες μπανάνας και αυγού",c:"Πρωινό",m:15,s:3,p:"~10 g",v:["Κάλιο","Βιταμίνη B6"],i:[["μπανάνα",2,"τεμ","λ"],["αυγά",3,"τεμ","κ"],["νιφάδες βρώμης",60,"g","ό"],P("κανέλα"),P("ελαιόλαδο")],st:["Λιώσε τις μπανάνες, ανακάτεψε με αυγά, αλεσμένη βρώμη και κανέλα.","Ψήσε κουταλιές σε ελαφρά λαδωμένο τηγάνι 2 λεπτά από κάθε πλευρά."]},
+{n:"Κοτόπουλο φούρνου με γλυκοπατάτα και κολοκυθάκια",c:"Κυρίως",m:40,s:4,p:"~35 g",v:["Βιταμίνη Α","Βιταμίνη B6"],i:[["κοτόπουλο (στήθος ή μπούτι)",600,"g","κ"],["γλυκοπατάτες",2,"τεμ","λ"],["κολοκυθάκια",3,"τεμ","λ"],P("ελαιόλαδο"),P("ρίγανη"),P("αλάτι")],st:["Φούρνος στους 200°C. Ανακάτεψε κοτόπουλο και κομμένα λαχανικά με λάδι και ρίγανη.","Ψήσε 30–35 λεπτά μέχρι να ροδίσουν."]},
+{n:"Σούπα κόκκινης φακής με καρότο και κολοκύθα",c:"Κυρίως",m:30,s:4,p:"~17 g",v:["Σίδηρος","Βιταμίνη Α"],leg:1,i:[["κόκκινες φακές",250,"g","ό"],["καρότα",3,"τεμ","λ"],["κολοκύθα",300,"g","λ"],["ντομάτα τριμμένη",200,"g","λ"],P("κύμινο"),P("ελαιόλαδο"),P("αλάτι")],st:["Βράσε φακές, καρότα και κολοκύθα σε 1,5 λίτρο νερό 20 λεπτά.","Πρόσθεσε ντομάτα, κύμινο και λάδι και λιώσε λίγο με το μπλέντερ."]},
+{n:"Σολομός με κινόα και φασολάκια",c:"Κυρίως",m:25,s:4,p:"~32 g",v:["Βιταμίνη D","Ω-3"],i:[["φιλέτα σολομού",4,"τεμ","κ"],["κινόα",200,"g","ό"],["φασολάκια",300,"g","λ"],["λεμόνι",1,"τεμ","λ"],["άνηθος",1,"ματσάκι","λ"],P("ελαιόλαδο")],st:["Βράσε την κινόα 15 λεπτά και τα φασολάκια 10 λεπτά, μέχρι να μαλακώσουν καλά.","Ψήσε τον σολομό 8–10 λεπτά με λάδι και λεμόνι. Σέρβιρε με άνηθο."]},
+{n:"Κεφτεδάκια γαλοπούλας με πουρέ κολοκύθας",c:"Κυρίως",m:35,s:4,p:"~28 g",v:["Σίδηρος","Βιταμίνη B3"],i:[["κιμάς γαλοπούλας",500,"g","κ"],["νιφάδες βρώμης",60,"g","ό"],["αυγά",1,"τεμ","κ"],["δυόσμος",1,"ματσάκι","λ"],["κολοκύθα",400,"g","λ"],P("ελαιόλαδο"),P("αλάτι")],st:["Ανακάτεψε κιμά, αλεσμένη βρώμη, αυγό, δυόσμο και πλάσε κεφτεδάκια. Ψήσε στους 200°C 20 λεπτά.","Βράσε την κολοκύθα και λιώσ’ την με λάδι για πουρέ."]},
+{n:"Γεμιστά κολοκυθάκια με κιμά και καστανό ρύζι",c:"Κυρίως",m:60,s:4,p:"~26 g",v:["Βιταμίνη C","Βιταμίνη B12"],i:[["κολοκυθάκια μεγάλα",4,"τεμ","λ"],["κιμάς μοσχαρίσιος",400,"g","κ"],["καστανό ρύζι",100,"g","ό"],["ντομάτα τριμμένη",200,"g","λ"],["μαϊντανός",1,"ματσάκι","λ"],P("ελαιόλαδο")],st:["Άδειασε τα κολοκυθάκια. Ανακάτεψε κιμά, ρύζι, ντομάτα και μαϊντανό και γέμισέ τα.","Ψήσε σκεπασμένα με λίγο νερό στους 180°C για 45 λεπτά."]},
+{n:"Φακές με σπανάκι και καρότο",c:"Κυρίως",m:35,s:4,p:"~18 g",v:["Σίδηρος","Φυλλικό οξύ"],leg:1,i:[["φακές",250,"g","ό"],["φρέσκο σπανάκι",300,"g","λ"],["καρότα",2,"τεμ","λ"],["ντομάτα τριμμένη",200,"g","λ"],["λεμόνι",1,"τεμ","λ"],P("δάφνη"),P("ελαιόλαδο")],st:["Βράσε φακές, καρότα και δάφνη 25 λεπτά, μέχρι να μαλακώσουν πολύ.","Πρόσθεσε ντομάτα και σπανάκι για 5 λεπτά. Τελείωσε με λεμόνι και λάδι."]},
+{n:"Ρεβίθια με κολοκύθα και κύμινο στο φούρνο",c:"Κυρίως",m:35,s:4,p:"~14 g",v:["Φυλλικό οξύ","Μαγνήσιο"],leg:1,i:[["ρεβίθια βρασμένα (κονσέρβα, καλά ξεπλυμένα)",480,"g","ό"],["κολοκύθα",500,"g","λ"],P("κύμινο"),P("ελαιόλαδο"),P("αλάτι")],st:["Ανακάτεψε ρεβίθια και κολοκύθα σε κύβους με λάδι και κύμινο.","Ψήσε στους 200°C για 30 λεπτά."]},
+{n:"Λευκό ψάρι στο φούρνο με πατάτες",c:"Κυρίως",m:45,s:4,p:"~30 g",v:["Βιταμίνη B12","Ιώδιο"],i:[["φιλέτα λευκού ψαριού",600,"g","κ"],["πατάτες",600,"g","λ"],["κολοκυθάκια",2,"τεμ","λ"],["λεμόνι",1,"τεμ","λ"],["μαϊντανός",1,"ματσάκι","λ"],P("ελαιόλαδο")],st:["Ψήσε τις πατάτες σε φέτες στους 200°C 20 λεπτά.","Πρόσθεσε ψάρι και κολοκυθάκια με λάδι και λεμόνι και ψήσε 15 λεπτά."]},
+{n:"Γιαχνί λευκών φασολιών με καρότο",c:"Κυρίως",m:30,s:4,p:"~13 g",v:["Σίδηρος","Βιταμίνη Α"],leg:1,i:[["λευκά φασόλια βρασμένα (κονσέρβα, καλά ξεπλυμένα)",480,"g","ό"],["καρότα",2,"τεμ","λ"],["ντομάτα τριμμένη",300,"g","λ"],["μαϊντανός",1,"ματσάκι","λ"],P("δάφνη"),P("ελαιόλαδο")],st:["Σοτάρισε τα καρότα σε λάδι 5 λεπτά, πρόσθεσε ντομάτα και δάφνη.","Ρίξε τα φασόλια και σιγοβράσε 15 λεπτά. Τελείωσε με μαϊντανό."]},
+{n:"Χούμους με ραβδάκια λαχανικών",c:"Σνακ",m:10,s:4,p:"~8 g",v:["Βιταμίνη Β6","Σίδηρος"],leg:1,i:[["ρεβίθια βρασμένα (κονσέρβα, καλά ξεπλυμένα)",240,"g","ό"],["ταχίνι",30,"g","ό"],["λεμόνι",1,"τεμ","λ"],["καρότα",2,"τεμ","λ"],["αγγούρι",1,"τεμ","λ"],P("κύμινο"),P("ελαιόλαδο")],st:["Χτύπησε ρεβίθια, ταχίνι, λεμόνι, κύμινο και λάδι με λίγο νερό.","Σέρβιρε με ραβδάκια καρότο και αγγούρι."]},
+{n:"Ψητά ρεβίθια με κύμινο",c:"Σνακ",m:30,s:4,p:"~10 g",v:["Φυλλικό οξύ","Μαγνήσιο"],leg:1,i:[["ρεβίθια βρασμένα (κονσέρβα, καλά ξεπλυμένα)",480,"g","ό"],P("ελαιόλαδο"),P("κύμινο"),P("αλάτι")],st:["Στέγνωσε καλά τα ρεβίθια και ανακάτεψέ τα με λάδι και μπαχαρικά.","Ψήσε στους 200°C για 25 λεπτά."]},
+{n:"Μπανάνα με ταχίνι και κανέλα",c:"Σνακ",m:5,s:2,p:"~5 g",v:["Κάλιο","Ασβέστιο"],i:[["μπανάνα",2,"τεμ","λ"],["ταχίνι",30,"g","ό"],P("κανέλα")],st:["Κόψε τη μπανάνα σε ροδέλες.","Πρόσθεσε ταχίνι και κανέλα."]}
+];
+const DEF=R.map((r,i)=>({...r,id:i,leg:r.leg||0}));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const MAIN=[3,4,5,6,7,8,9,10,11],BRK=[0,1,2],SNK=[12,13,14];
+const DAYS=["Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο","Κυριακή"];
+const SL=[["b","Πρωινό"],["l","Μεσημεριανό"],["d","Βραδινό"],["k","Σνακ"]];
+const LD=[[1,0],[3,2],[5,4],[0,7],[6,3],[8,7],[4,0]];
+const SC={b:"Πρωινό",l:"Κυρίως",d:"Κυρίως",k:"Σνακ"};
+const AIS={"λ":"Λαχανικά και φρούτα","κ":"Κρέας, ψάρι, αυγά","ό":"Όσπρια, δημητριακά, ξηροί καρποί","ν":"Στο ντουλάπι (έλεγξε αν έχεις)"};
+const UN=["g","ml","τεμ","ματσάκι","κ.σ.","κ.γ."];
+const defPlan=()=>DAYS.map((_,d)=>({b:BRK[d%3],l:MAIN[LD[d][0]],d:MAIN[LD[d][1]],k:SNK[d%3]}));
+const ld=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let REC=ld("recipes",null);if(!Array.isArray(REC))REC=clone(DEF);
+let plan=ld("plan",null);if(!Array.isArray(plan)||plan.length!==7)plan=defPlan();
+let fam=ld("fam",4),chk=new Set(ld("chk",[])),fav=new Set(ld("fav",[])),extra=ld("extra",[]),nid=ld("nid",100);
+let view="r",cat="Όλες",q="",edit=null;
+const $=id=>document.getElementById(id);
+const by=id=>REC.find(r=>r.id===id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const opt=(a,cur)=>a.map(x=>`<option ${x===cur?"selected":""}>${x}</option>`).join("");
+const saveAll=()=>{sv("recipes",REC);sv("plan",plan);sv("fam",fam);sv("chk",[...chk]);sv("fav",[...fav]);sv("extra",extra);sv("nid",nid)};
+const card=r=>`<details id="r${r.id}"><summary><div class="t"><b>${esc(r.n)}</b><span class="meta">${r.c} · ${r.m}′ · ${r.s} μερίδες · πρωτεΐνη ${esc(r.p)}</span><div class="tags">${r.leg?'<span class="tag leg">Όσπρια</span>':""}${r.v.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div><button class="fav" data-f="${r.id}" aria-label="Αγαπημένο">${fav.has(r.id)?"★":"☆"}</button></summary><div class="body"><h3>Υλικά</h3><ul>${r.i.map(x=>`<li>${esc(x[0])}${x[1]?` — ${x[1]} ${x[2]}`:""}</li>`).join("")}</ul><h3>Εκτέλεση</h3><ol>${r.st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="row"><button class="btn" data-edit="${r.id}">Επεξεργασία</button><button class="btn" data-del="${r.id}">Διαγραφή</button></div></div></details>`;
+function vRecipes(){
+ const cats=["Όλες","Πρωινό","Κυρίως","Σνακ","Όσπρια","Αγαπημένα"];
+ const out=REC.filter(r=>(cat==="Όλες"||(cat==="Αγαπημένα"?fav.has(r.id):cat==="Όσπρια"?r.leg:r.c===cat))&&(!q||(r.n+r.i.map(x=>x[0]).join(" ")).toLowerCase().includes(q)));
+ const mains=REC.filter(r=>r.c==="Κυρίως"),t=mains.length?mains[Math.floor(Date.now()/864e5)%mains.length]:null;
+ return (t?`<section class="today"><small>Πρόταση της ημέρας</small><h2>${esc(t.n)}</h2><button data-o="${t.id}">Δες τη συνταγή</button></section>`:"")+
+ `<div class="row"><button class="btn pri" data-new>+ Νέα συνταγή</button></div>
+ <details class="tip"><summary>Συμβουλές για ευαίσθητο έντερο</summary><ul><li>Τα όσπρια καλά μαγειρεμένα. Τα κονσερβοποιημένα ξέπλυνέ τα πολύ.</li><li>Ξεκίνα με μικρές μερίδες οσπρίων και αύξανε σιγά σιγά.</li><li>Οι αρχικές συνταγές δεν έχουν κρεμμύδι και σκόρδο.</li><li>Μάσα αργά και προτίμησε φούρνο ή βράσιμο αντί για τηγάνισμα.</li></ul></details>
+ <input type="search" id="q" value="${esc(q)}" placeholder="Αναζήτηση συνταγής ή υλικού" aria-label="Αναζήτηση">
+ <div class="chips">${cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}</div>
+ ${out.length?out.map(card).join(""):'<p class="empty">Δεν βρέθηκε συνταγή. Δοκίμασε άλλη αναζήτηση ή πρόσθεσε νέα.</p>'}`;
+}
+function vWeek(){
+ return `<p class="meta">Διάλεξε από τη λίστα ό,τι θέλεις για κάθε γεύμα. Οι συνταγές σου εμφανίζονται κι εκεί.</p><div class="row"><button class="btn" data-reset>Επαναφορά προγράμματος</button></div>`+plan.map((d,di)=>`<section class="day"><h2>${DAYS[di]}</h2>${SL.map(([k,l])=>{const r=by(d[k]);return `<div class="slot"><span>${l}</span>${r?`<button class="n" data-o="${r.id}">${esc(r.n)}</button>`:'<span style="flex:1">—</span>'}<select class="sw" data-pl="${di}${k}" aria-label="Άλλαξε ${l}"><option value="">—</option>${REC.filter(x=>x.c===SC[k]||x.id===d[k]).map(x=>`<option value="${x.id}" ${x.id===d[k]?"selected":""}>${esc(x.n)}</option>`).join("")}</select></div>`}).join("")}</section>`).join("");
+}
+function vShop(){
+ const tot={},pan=new Set();
+ plan.forEach(d=>SL.forEach(([k])=>{const r=by(d[k]);if(!r)return;const m=fam/r.s;r.i.forEach(([n,qt,u,a])=>{if(a==="ν"){pan.add(n);return}const key=a+"|"+n+"|"+u;tot[key]=(tot[key]||0)+qt*m})}));
+ const g={};Object.entries(tot).forEach(([key,v])=>{const[a,n,u]=key.split("|");const x=(u==="g"||u==="ml")?Math.ceil(v/10)*10:Math.ceil(v-1e-9);(g[a]=g[a]||[]).push([key,n,x,u])});
+ let h=`<div class="row"><label for="fam">Μέλη οικογένειας</label><select id="fam">${[1,2,3,4,5,6,7,8].map(n=>`<option ${n===fam?"selected":""}>${n}</option>`).join("")}</select><button class="btn" data-clr>Καθάρισε τικ</button></div>`;
+ ["λ","κ","ό"].forEach(a=>{h+=`<section class="aisle"><h2>${AIS[a]}</h2>${(g[a]||[]).sort((x,y)=>x[1].localeCompare(y[1],"el")).map(([key,n,x,u])=>`<label><input type="checkbox" data-k="${esc(key)}" ${chk.has(key)?"checked":""}><span>${esc(n)} — ${x} ${u}</span></label>`).join("")}</section>`});
+ h+=`<section class="aisle"><h2>${AIS["ν"]}</h2>${[...pan].sort((x,y)=>x.localeCompare(y,"el")).map(n=>`<label><input type="checkbox" data-k="ν|${esc(n)}" ${chk.has("ν|"+n)?"checked":""}><span>${esc(n)}</span></label>`).join("")}</section>`;
+ h+=`<section class="aisle"><h2>Δικά μου προϊόντα</h2>${extra.map(x=>`<label><input type="checkbox" data-k="x|${x.id}" ${chk.has("x|"+x.id)?"checked":""}><span>${esc(x.n)}</span><button class="btn x" data-dx="${x.id}" aria-label="Διαγραφή">×</button></label>`).join("")}<div class="row"><input type="text" id="xn" placeholder="Νέο προϊόν"><button class="btn" data-ax>Προσθήκη</button></div></section>`;
+ return h;
+}
+function vEdit(){
+ const d=edit;
+ return `<h2>${d.isNew?"Νέα συνταγή":"Επεξεργασία συνταγής"}</h2><div class="form">
+ <label>Όνομα<input type="text" data-e="n" value="${esc(d.n)}"></label>
+ <div class="g2"><label>Κατηγορία<select data-e="c">${opt(["Πρωινό","Κυρίως","Σνακ"],d.c)}</select></label><label>Λεπτά<input type="number" min="1" data-e="m" value="${esc(d.m)}"></label></div>
+ <div class="g2"><label>Μερίδες<input type="number" min="1" data-e="s" value="${esc(d.s)}"></label><label>Πρωτεΐνη ανά μερίδα<input type="text" data-e="p" placeholder="~20 g" value="${esc(d.p)}"></label></div>
+ <label>Βιταμίνες (χωρισμένες με κόμμα)<input type="text" data-e="v" value="${esc(d.v)}"></label>
+ <label class="ck"><input type="checkbox" data-e="leg" ${d.leg?"checked":""}> Περιέχει όσπρια</label>
+ <h3>Υλικά (για τις μερίδες που όρισες)</h3>
+ ${d.i.map((x,k)=>`<div class="ing"><input type="text" data-ei="${k}" data-ef="0" placeholder="Υλικό" value="${esc(x[0])}"><button class="btn x" data-deli="${k}" aria-label="Αφαίρεση υλικού">×</button><input type="number" step="any" min="0" data-ei="${k}" data-ef="1" placeholder="Ποσ." value="${esc(x[1])}"><select data-ei="${k}" data-ef="2">${opt(UN,x[2])}</select><select data-ei="${k}" data-ef="3">${Object.keys(AIS).map(a=>`<option value="${a}" ${a===x[3]?"selected":""}>${AIS[a].split(",")[0].replace(" (έλεγξε αν έχεις)","")}</option>`).join("")}</select></div>`).join("")}
+ <button class="btn" data-addi>+ Υλικό</button>
+ <label>Εκτέλεση (ένα βήμα ανά γραμμή)<textarea rows="5" data-e="st">${esc(d.st)}</textarea></label>
+ <div class="row"><button class="btn pri" data-save>Αποθήκευση</button><button class="btn" data-cancel>Άκυρο</button></div></div>`;
+}
+const vSet=()=>`<section class="aisle"><h2>Αντίγραφο ασφαλείας</h2><p class="meta">Τα δεδομένα μένουν στη συσκευή σου. Κάνε εξαγωγή για να τα κρατήσεις ή να τα περάσεις σε άλλη συσκευή.</p><div class="row"><button class="btn" data-exp>Εξαγωγή</button><label class="btn">Εισαγωγή<input type="file" id="imp" accept="application/json" hidden></label></div></section><section class="aisle"><h2>Επαναφορά</h2><p class="meta">Σβήνει τις αλλαγές σου και επαναφέρει τις αρχικές συνταγές και το πρόγραμμα.</p><button class="btn" data-rst>Επαναφορά αρχικών</button></section>`;
+function render(){
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+ $("app").innerHTML=view==="e"?vEdit():view==="r"?vRecipes():view==="w"?vWeek():view==="s"?vShop():vSet();
+}
+function openRecipe(id){view="r";edit=null;cat="Όλες";q="";render();const el=$("r"+id);if(el){el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}}
+function saveRecipe(){
+ const d=edit,n=d.n.trim();if(!n){alert("Γράψε όνομα συνταγής.");return}
+ const rec={id:d.id,n,c:d.c,m:+d.m||10,s:Math.max(1,+d.s||4),p:d.p.trim()||"—",v:d.v.split(",").map(x=>x.trim()).filter(Boolean),leg:d.leg?1:0,
+  i:d.i.filter(x=>String(x[0]).trim()).map(x=>{const qt=+x[1]||0,a=qt>0?x[3]:"ν";return[String(x[0]).trim(),a==="ν"?0:qt,a==="ν"?"":x[2],a]}),
+  st:d.st.split("\n").map(x=>x.trim()).filter(Boolean)};
+ if(d.isNew){rec.id=nid++;REC.push(rec)}else REC=REC.map(r=>r.id===rec.id?rec:r);
+ saveAll();edit=null;openRecipe(rec.id);
+}
+function exp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({recipes:REC,plan,fam,fav:[...fav],extra,nid},null,1)],{type:"application/json"}));a.download="syntages-backup.json";a.click()}
+document.addEventListener("click",e=>{
+ const t=e.target;let b;
+ if(b=t.closest(".tabs button")){view=b.dataset.v;edit=null;render();return}
+ if(b=t.closest("[data-f]")){e.preventDefault();const i=+b.dataset.f;fav.has(i)?fav.delete(i):fav.add(i);saveAll();const o=$("r"+i).open;render();$("r"+i).open=o;return}
+ if(b=t.closest("[data-c]")){cat=b.dataset.c;render();return}
+ if(b=t.closest("[data-o]")){openRecipe(+b.dataset.o);return}
+ if(t.closest("[data-new]")){edit={isNew:true,n:"",c:"Κυρίως",m:30,s:4,p:"",v:"",leg:0,i:[["","","g","λ"]],st:""};view="e";render();scrollTo(0,0);return}
+ if(b=t.closest("[data-edit]")){const r=by(+b.dataset.edit);edit={id:r.id,isNew:false,n:r.n,c:r.c,m:r.m,s:r.s,p:r.p,v:r.v.join(", "),leg:r.leg,i:clone(r.i).map(x=>[x[0],x[1]||"",x[2]||"g",x[3]]),st:r.st.join("\n")};view="e";render();scrollTo(0,0);return}
+ if(t.closest("[data-addi]")){edit.i.push(["","","g","λ"]);render();return}
+ if(b=t.closest("[data-deli]")){edit.i.splice(+b.dataset.deli,1);render();return}
+ if(t.closest("[data-save]")){saveRecipe();return}
+ if(t.closest("[data-cancel]")){edit=null;view="r";render();return}
+ if(b=t.closest("[data-del]")){const id=+b.dataset.del;if(confirm("Να διαγραφεί η συνταγή;")){REC=REC.filter(r=>r.id!==id);plan.forEach(d=>Object.keys(d).forEach(k=>{if(d[k]===id)d[k]=null}));fav.delete(id);saveAll();render()}return}
+ if(t.closest("[data-reset]")){plan=defPlan();saveAll();render();return}
+ if(t.closest("[data-clr]")){chk.clear();saveAll();render();return}
+ if(t.closest("[data-ax]")){addExtra();return}
+ if(b=t.closest("[data-dx]")){const id=+b.dataset.dx;extra=extra.filter(x=>x.id!==id);chk.delete("x|"+id);saveAll();render();return}
+ if(t.closest("[data-exp]")){exp();return}
+ if(t.closest("[data-rst]")){if(confirm("Να σβηστούν όλες οι αλλαγές σου;")){["recipes","plan","fam","chk","fav","extra","nid"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()}}
+});
+function addExtra(){const i=$("xn"),n=i.value.trim();if(!n)return;extra.push({id:nid++,n});saveAll();render();$("xn").focus()}
+function onField(e){
+ const el=e.target,ds=el.dataset;
+ if(ds.e){edit[ds.e]=el.type==="checkbox"?(el.checked?1:0):el.value;return}
+ if(ds.ei!==undefined){edit.i[+ds.ei][+ds.ef]=el.value;return}
+}
+document.addEventListener("input",e=>{
+ if(e.target.id==="q"){q=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;render();const n=$("q");n.focus();n.setSelectionRange(p,p);return}
+ onField(e);
+});
+document.addEventListener("change",e=>{
+ const el=e.target;
+ if(el.id==="fam"){fam=+el.value;saveAll();render();return}
+ if(el.dataset.pl){plan[+el.dataset.pl[0]][el.dataset.pl[1]]=el.value===""?null:+el.value;saveAll();render();return}
+ if(el.dataset.k){el.checked?chk.add(el.dataset.k):chk.delete(el.dataset.k);saveAll();return}
+ if(el.id==="imp"&&el.files[0]){el.files[0].text().then(s=>{try{const o=JSON.parse(s);if(!Array.isArray(o.recipes))throw 0;REC=o.recipes;plan=o.plan||defPlan();fam=o.fam||4;fav=new Set(o.fav||[]);extra=o.extra||[];nid=Math.max(o.nid||100,...REC.map(r=>r.id+1));chk=new Set();saveAll();view="r";render();alert("Η εισαγωγή ολοκληρώθηκε.")}catch(x){alert("Το αρχείο δεν είναι έγκυρο αντίγραφο.")}});return}
+ onField(e);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="xn"){e.preventDefault();addExtra()}});
+render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
